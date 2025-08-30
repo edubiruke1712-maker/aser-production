@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aser Production - Visual Company</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --secondary: #008476;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --white: #ffffff;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --header-bg: #1e3a5f;
+            --footer-bg: #343a40;
+        }
+
+        .dark-mode {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --card-bg: #2a2a2a;
+            --header-bg: #0d1f33;
+            --footer-bg: #1a1a1a;
+            --primary: #3a7bd5;
+            --secondary: #00d4b2;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--header-bg);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+            border: 2px solid var(--secondary);
+        }
+        
+        .logo-text {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 1.5rem;
+        }
+        
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        .nav-menu a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+        
+        .nav-menu a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--secondary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 58, 95, 0.8), rgba(30, 58, 95, 0.8)), url('https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #006c60;
+        }
+        
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 25%;
+        }
+        
+        /* Services */
+        .services {
+            background-color: var(--card-bg);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: var(--bg-color);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        /* Portfolio */
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: none;
+            border: none;
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-color);
+            transition: color 0.3s;
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: 250px;
+        }
+        
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 58, 95, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-overlay h3 {
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+        
+        .portfolio-overlay p {
+            color: var(--white);
+        }
+        
+        /* Video Portfolio */
+        .video-portfolio {
+            background-color: var(--card-bg);
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .video-item {
+            background-color: var(--bg-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .video-info {
+            padding: 1.5rem;
+        }
+        
+        .video-info h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Courses */
+        .courses {
+            background-color: var(--bg-color);
+        }
+        
+        .course-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .course-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .course-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .course-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .course-card:hover .course-img img {
+            transform: scale(1.1);
+        }
+        
+        .course-content {
+            padding: 1.5rem;
+        }
+        
+        .course-content h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .about-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text h2 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .team-member {
+            text-align: center;
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .team-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 5px solid var(--bg-color);
+        }
+        
+        /* Ratings */
+        .ratings {
+            background: linear-gradient(rgba(30, 58, 95, 0.9), rgba(30, 58, 95, 0.9)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .ratings h2 {
+            color: var(--white);
+        }
+        
+        .rating-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .overall-rating {
+            margin-bottom: 3rem;
+        }
+        
+        .stars {
+            color: #ffc107;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .rating-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+        
+        .rating-form {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: left;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+            font-family: inherit;
+            background-color: var(--card-bg);
+            color: var(--text-color);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Review Chart */
+        .review-chart {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        
+        /* Contact */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .contact-info {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+        }
+        
+        .contact-info h2 {
+            color: var(--white);
+            margin-bottom: 2rem;
+        }
+        
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+        
+        .contact-details p {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-details i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .contact-categories {
+            margin-top: 2rem;
+        }
+        
+        .contact-category {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .contact-category h3 {
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .contact-category p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .footer-logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+            border: 2px solid var(--secondary);
+        }
+        
+        .footer-links {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links li {
+            margin-left: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            opacity: 0.8;
+        }
+        
+        /* AI Assistant */
+        .ai-assistant {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .ai-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            border: none;
+        }
+        
+        .ai-chatbox {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 300px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: none;
+        }
+        
+        .chat-header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-messages {
+            padding: 1rem;
+            height: 200px;
+            overflow-y: auto;
+        }
+        
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.5rem;
+            border-radius: 5px;
+            background-color: var(--bg-color);
+        }
+        
+        .ai-message {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 0.5rem;
+            border-top: 1px solid var(--bg-color);
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 0.5rem;
+            border: none;
+            border-radius: 5px;
+            margin-right: 0.5rem;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+        
+        .chat-input button {
+            background-color: var(--secondary);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            padding: 0.5rem;
+            cursor: pointer;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content, .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 1rem;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                width: 100%;
+                display: none;
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .nav-menu li {
+                margin: 0.5rem 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .footer-links {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            .footer-links li {
+                margin: 0.5rem;
+            }
+            
+            .ai-chatbox {
+                width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="assets/header/header.jpg" alt="Aser Production Logo">
+                <div class="logo-text">Aser Production</div>
+            </div>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#video-portfolio">Videos</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Creative Visual Solutions</h1>
+            <p>We are Aser Production, a visual company specializing in graphics design, content creation, video editing, and professional training courses.</p>
+            <a href="#portfolio" class="btn">View Our Work</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Graphics Design</h3>
+                    <p>Professional poster, thumbnail, logo, and T-shirt designs that make your brand stand out.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Video Editing</h3>
+                    <p>High-quality video editing services for YouTube, TikTok, and other social media platforms.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    <h3>Content Creation</h3>
+                    <p>Engaging and creative content that captures your audience's attention and delivers your message.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Training Courses</h3>
+                    <p>Comprehensive courses in graphics design, Telegram bot development, and AI prompt engineering.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Portfolio</h2>
+            </div>
+            
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="posters">Posters</button>
+                <button class="filter-btn" data-filter="thumbnails">Thumbnails</button>
+                <button class="filter-btn" data-filter="logos">Logos</button>
+                <button class="filter-btn" data-filter="tshirts">T-Shirts</button>
+            </div>
+            
+            <div class="portfolio-grid">
+                <!-- Poster Design 1 -->
+                <div class="portfolio-item" data-category="posters">
+                    <img src="assets/posters/poster1.jpg" alt="Poster Design 1">
+                    <div class="portfolio-overlay">
+                        <h3>Training Session Poster</h3>
+                        <p>Poster Design</p>
+                    </div>
+                </div>
+                
+                <!-- Poster Design 2 -->
+                <div class="portfolio-item" data-category="posters">
+                    <img src="assets/posters/poster2.jpg" alt="Poster Design 2">
+                    <div class="portfolio-overlay">
+                        <h3>Piolot Exam Poster</h3>
+                        <p>Poster Design</p>
+                    </div>
+                </div>
+                
+                <!-- Poster Design 3 -->
+                <div class="portfolio-item" data-category="posters">
+                    <img src="assets/posters/poster3.jpg" alt="Poster Design 3">
+                    <div class="portfolio-overlay">
+                        <h3>TYC Poster</h3>
+                        <p>Poster Design</p>
+                    </div>
+                </div>
+                
+                <!-- Poster Design 4 -->
+                <div class="portfolio-item" data-category="posters">
+                    <img src="assets/posters/poster4.jpg" alt="Poster Design 4">
+                    <div class="portfolio-overlay">
+                        <h3>Course Announcement Poster</h3>
+                        <p>Poster Design</p>
+                    </div>
+                </div>
+                
+                <!-- Poster Design 5 -->
+                <div class="portfolio-item" data-category="posters">
+                    <img src="assets/posters/poster5.jpg" alt="Poster Design 5">
+                    <div class="portfolio-overlay">
+                        <h3>Bot Development Poster</h3>
+                        <p>Poster Design</p>
+                    </div>
+                </div>
+                
+                <!-- Poster Design 6 (Additional) -->
+                <div class="portfolio-item" data-category="posters">
+                    <img src="assets/posters/poster6.jpg" alt="Poster Design 6">
+                    <div class="portfolio-overlay">
+                        <h3>Product Selling Poster</h3>
+                        <p>Poster Design</p>
+                    </div>
+                </div>
+                
+                <!-- Thumbnail Design 1 -->
+                <div class="portfolio-item" data-category="thumbnails">
+                    <img src="assets/thumbnails/poster1.jpg" alt="Thumbnail Design 1">
+                    <div class="portfolio-overlay">
+                        <h3>Piolot Exam Thumbnail</h3>
+                        <p>Thumbnail Design</p>
+                    </div>
+                </div>
+                
+                <!-- Thumbnail Design 2 -->
+                <div class="portfolio-item" data-category="thumbnails">
+                    <img src="assets/thumbnails/poster2.jpg" alt="Thumbnail Design 2">
+                    <div class="portfolio-overlay">
+                        <h3>Academic Thumbnail</h3>
+                        <p>Thumbnail Design</p>
+                    </div>
+                </div>
+                
+                <!-- Thumbnail Design 3 -->
+                <div class="portfolio-item" data-category="thumbnails">
+                    <img src="assets/thumbnails/poster3.jpg" alt="Thumbnail Design 3">
+                    <div class="portfolio-overlay">
+                        <h3>Chemist Thumbnail</h3>
+                        <p>Thumbnail Design</p>
+                    </div>
+                </div>
+                
+                <!-- Thumbnail Design 4 -->
+                <div class="portfolio-item" data-category="thumbnails">
+                    <img src="assets/thumbnails/poster4.jpg" alt="Thumbnail Design 4">
+                    <div class="portfolio-overlay">
+                        <h3>History Subject Thumbnail</h3>
+                        <p>Thumbnail Design</p>
+                    </div>
+                </div>
+                
+                <!-- Thumbnail Design 5 -->
+                <div class="portfolio-item" data-category="thumbnails">
+                    <img src="assets/thumbnails/poster5.jpg" alt="Thumbnail Design 5">
+                    <div class="portfolio-overlay">
+                        <h3>Maths Thumbnail</h3>
+                        <p>Thumbnail Design</p>
+                    </div>
+                </div>
+                
+                <!-- Thumbnail Design 6 (Additional) -->
+                <div class="portfolio-item" data-category="thumbnails">
+                    <img src="assets/thumbnails/poster6.jpg" alt="Thumbnail Design 6">
+                    <div class="portfolio-overlay">
+                        <h3>Motivational Thumbnail</h3>
+                        <p>Thumbnail Design</p>
+                    </div>
+                </div>
+                
+                <!-- Logo Design 1 -->
+                <div class="portfolio-item" data-category="logos">
+                    <img src="assets/logos/logos1.jpg" alt="Logo Design 1">
+                    <div class="portfolio-overlay">
+                        <h3>Keradion Chaarity Logo</h3>
+                        <p>Logo Design</p>
+                    </div>
+                </div>
+                
+                <!-- Logo Design 2 -->
+                <div class="portfolio-item" data-category="logos">
+                    <img src="assets/logos/logos2.jpg" alt="Logo Design 2">
+                    <div class="portfolio-overlay">
+                        <h3>Oswan Technoloy Logo</h3>
+                        <p>Logo Design</p>
+                    </div>
+                </div>
+                
+                <!-- Logo Design 3 -->
+                <div class="portfolio-item" data-category="logos">
+                    <img src="assets/logos/logos3.jpg" alt="Logo Design 3">
+                    <div class="portfolio-overlay">
+                        <h3>Like Pictures Brand Logo</h3>
+                        <p>Logo Design</p>
+                    </div>
+                </div>
+                
+                <!-- Logo Design 4 -->
+                <div class="portfolio-item" data-category="logos">
+                    <img src="assets/logos/logos4.jpg" alt="Logo Design 4">
+                    <div class="portfolio-overlay">
+                        <h3>Food Manufacture Logo</h3>
+                        <p>Logo Design</p>
+                    </div>
+                </div>
+                
+                <!-- Logo Design 5 -->
+                <div class="portfolio-item" data-category="logos">
+                    <img src="assets/logos/logos5.jpg" alt="Logo Design 5">
+                    <div class="portfolio-overlay">
+                        <h3>Elilta Production Logo</h3>
+                        <p>Logo Design</p>
+                    </div>
+                </div>
+                
+                <!-- T-Shirt Design 1 -->
+                <div class="portfolio-item" data-category="tshirts">
+                    <img src="assets/tshirts/poster1.jpg" alt="T-Shirt Design 1">
+                    <div class="portfolio-overlay">
+                        <h3>Celebration T-Shirt</h3>
+                        <p>T-Shirt Design</p>
+                    </div>
+                </div>
+                
+                <!-- T-Shirt Design 2 -->
+                <div class="portfolio-item" data-category="tshirts">
+                    <img src="assets/tshirts/poster2.jpg" alt="T-Shirt Design 2">
+                    <div class="portfolio-overlay">
+                        <h3>Ethiopian Tmiket T-Shirt</h3>
+                        <p>T-Shirt Design</p>
+                    </div>
+                </div>
+                
+                <!-- T-Shirt Design 3 -->
+                <div class="portfolio-item" data-category="tshirts">
+                    <img src="assets/tshirts/poster3.jpg" alt="T-Shirt Design 3">
+                    <div class="portfolio-overlay">
+                        <h3>Gifts For mom T-Shirt</h3>
+                        <p>T-Shirt Design</p>
+                    </div>
+                </div>
+                
+                <!-- T-Shirt Design 4 -->
+                <div class="portfolio-item" data-category="tshirts">
+                    <img src="assets/tshirts/poster4.jpg" alt="T-Shirt Design 4">
+                    <div class="portfolio-overlay">
+                        <h3>For Male T-Shirt</h3>
+                        <p>T-Shirt Design</p>
+                    </div>
+                </div>
+                
+                <!-- T-Shirt Design 5 -->
+                <div class="portfolio-item" data-category="tshirts">
+                    <img src="assets/tshirts/poster5.jpg" alt="T-Shirt Design 5">
+                    <div class="portfolio-overlay">
+                        <h3> mom`s day T-Shirt</h3>
+                        <p>T-Shirt Design</p>
+                    </div>
+                </div>
+                
+                <!-- T-Shirt Design 6 (Additional) -->
+                <div class="portfolio-item" data-category="tshirts">
+                    <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=715&q=80" alt="T-Shirt Design 6">
+                    <div class="portfolio-overlay">
+                        <h3>Logo brand T-Shirt</h3>
+                        <p>T-Shirt Design</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Portfolio Section -->
+    <section class="section video-portfolio" id="video-portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>Video Portfolio</h2>
+            </div>
+            
+            <div class="video-grid">
+                <!-- YouTube Video 1 -->
+                <div class="video-item">
+                    <div class="video-container">
+                        <iframe src="assets/videos/youtube1.mp4" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Travel Vlog - Ethiopia</h3>
+                        <p>YouTube Video Editing</p>
+                        <a href="https://www.youtube.com/watch?v=_eZchKXgpEk" class="btn">View on YouTube</a>
+                    </div>
+                </div>
+                
+                <!-- YouTube Video 2 -->
+                <div class="video-item">
+                    <div class="video-container">
+                        <iframe src="assets/videos/youtube2.mp4" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Music Video</h3>
+                        <p>YouTube Video Editing</p>
+                        <a href="https://www.youtube.com/watch?v=sbjjSKXkkdk" class="btn">View on YouTube</a>
+                    </div>
+                </div>
+                
+                <!-- YouTube Video 3 -->
+                <div class="video-item">
+                    <div class="video-container">
+                        <iframe src="assets/videos/youtube3.mp4" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Short Film</h3>
+                        <p>YouTube Video Editing</p>
+                        <a href="https://www.youtube.com/watch?v=n_aHBKReEJ8" class="btn">View on YouTube</a>
+                    </div>
+                </div>
+                
+                <!-- TikTok Video 1 -->
+                <div class="video-item">
+                    <div class="video-container">
+                        <iframe src="assets/videos/tiktok1.mp4" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3>Funny Skit</h3>
+                        <p>TikTok Video Editing</p>
+                        <a href="https://vm.tiktok.com/ZMAja9Emc/" class="btn">View on TikTok</a>
+                    </div>
+                </div>
+                
+                <!-- TikTok Video 2 -->
+                <div class="video-item">
+                    <div class="video-container">
+                        <iframe src="assets/videos/tiktok2.mp4" allowfullscreen></iframe>
+                    <div class="video-info">
+                        <h3>Dance Challenge</h3>
+                        <p>TikTok Video Editing</p>
+                        <a href="https://vm.tiktok.com/ZMAjaQjGo/" class="btn">View on TikTok</a>
+                    </div>
+                </div>
+                
+                <!-- TikTok Video 3 -->
+                <div class="video-item">
+                    <div class="video-container">
+                        <iframe src="assets/videos/tiktok2.mp4" allowfullscreen></iframe>
+                    <div class="video-info">
+                        <h3>Cooking Tutorial</h3>
+                        <p>TikTok Video Editing</p>
+                        <a href="https://vm.tiktok.com/ZMAjaCpeX/" class="btn">View on TikTok</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="section courses" id="courses">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Courses</h2>
+            </div>
+            
+            <div class="course-cards">
+                <div class="course-card">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1171&q=80" alt="Graphics Design Course">
+                    </div>
+                    <div class="course-content">
+                        <h3>Graphics Design Mastery</h3>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 8 Weeks</span>
+                            <span><i class="fas fa-users"></i> Beginner to Advanced</span>
+                        </div>
+                        <p>Learn the fundamentals of graphic design, including typography, color theory, layout, and using design tools like Adobe Photoshop and Illustrator.</p>
+                        <a href="https://t.me/aser_academy_bot" class="btn">Enroll Now</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-img">
+                        <img src="https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=c crop&w=1170&q=80" alt="Telegram Bot Development Course">
+                    </div>
+                    <div class="course-content">
+                        <h3>Telegram Bot Development</h3>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 3 Days</span>
+                            <span><i class="fas fa-users"></i> Beginners</span>
+                        </div>
+                        <p>Learn how to create powerful Telegram bots using BotFather and MenuBuilder. No coding experience required.</p>
+                        <a href="https://t.me/aser_academy_bot" class="btn">Enroll Now</a>
+                    </div>
+                </div>
+                
+                <div class="course-card">
+                    <div class="course-img">
+                        <img src="assets/prompt/prompt.jpg" alt="AI Prompt Engineering Course">
+                    </div>
+                    <div class="course-content">
+                        <h3>AI Prompt Engineering</h3>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> 3 Days</span>
+                            <span><i class="fas fa-users"></i> All Levels</span>
+                        </div>
+                        <p>Master the art of crafting effective prompts for AI models to generate desired outputs for various applications.</p>
+                        <a href="assets/prompt/prompt.jpg" class="btn">Enroll Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1171&q=80" alt="Aser Production Team">
+                </div>
+                
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>Aser Production was founded by Eden Solomon and Biruk Girma, two university students with a passion for visual creativity and technology.</p>
+                    <p>We specialize in graphics design, content creation, video editing, and providing quality training courses in emerging technologies.</p>
+                    <p>Our mission is to help businesses and individuals express their ideas visually and provide the skills needed to thrive in the digital world.</p>
+                </div>
+            </div>
+            
+            <div class="team-members">
+                <div class="team-member">
+                    <img src="assets/eden/eden.jpg" alt="Eden Solomon" class="team-img">
+                    <h3>Eden Solomon</h3>
+                    <p>Founder & CEO</p>
+                    <p>Computer Science Student at Bule Hora University</p>
+                </div>
+                
+                <div class="team-member">
+                    <img src="assets/biruk/biruk.jpg" alt="Biruk Girma" class="team-img">
+                    <h3>Biruk Girma</h3>
+                    <p>Co-Founder & CTO</p>
+                    <p>Computer Science Student at Wolkite University</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ratings Section -->
+    <section class="section ratings">
+        <div class="container">
+            <div class="section-title">
+                <h2>Client Ratings & Reviews</h2>
+            </div>
+            
+            <div class="rating-container">
+                <div class="overall-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <h3>4.67 out of 5 stars</h3>
+                    <p>Based on feedback from our clients and students</p>
+                </div>
+                
+                <!-- Review Chart -->
+                <div class="review-chart">
+                    <h3>Rating Distribution</h3>
+                    <div class="chart-container">
+                        <canvas id="ratingChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="rating-stats">
+                    <div class="stat-item">
+                        <h3>4.5</h3>
+                        <p>Client Rating</p>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <h3>4.67</h3>
+                        <p>Student Rating</p>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <h3>98%</h3>
+                        <p>Would Recommend</p>
+                    </div>
+                </div>
+                
+                <div class="rating-form">
+                    <h3>Rate Our Services</h3>
+                    <form id="ratingForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="e.g., Abel Birhanu" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" placeholder="e.g., abel@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Rating</label>
+                            <div class="stars" id="ratingStars">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                            <input type="hidden" id="rating" name="rating" value="0">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="comment">Your Feedback</label>
+                            <textarea id="comment" class="form-control" placeholder="Please share your experience with us..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Submit Review</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Get In Touch</h2>
+                    
+                    <div class="contact-details">
+                        <p><i class="fas fa-envelope"></i> aser972912@gmail.com</p>
+                        <p><i class="fas fa-phone"></i> +251936141055 / +251991076523</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Ethiopia</p>
+                    </div>
+                    
+                    <div class="contact-categories">
+                        <div class="contact-category">
+                            <h3>Founders Contact</h3>
+                            <p><i class="fab fa-telegram"></i> Eden: t.me/Edutttt</p>
+                            <p><i class="fab fa-telegram"></i> Biruk: t.me/Yenelene</p>
+                        </div>
+                        
+                        <div class="contact-category">
+                            <h3>Aser Bot & Channel</h3>
+                            <p><i class="fas fa-robot"></i> Academy Bot: t.me/aser_academy_bot</p>
+                            <p><i class="fab fa-telegram"></i> Graphics Shop: t.me/Graphics_Shop_EB</p>
+                        </div>
+                        
+                        <div class="contact-category">
+                            <h3>Social Media</h3>
+                            <p><i class="fab fa-youtube"></i> YouTube: youtube.com/@aserproduction17</p>
+                            <p><i class="fab fa-tiktok"></i> TikTok: tiktok.com/@aser.production</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="https://t.me/Graphics_Shop_EB" title="Telegram Channel"><i class="fab fa-telegram"></i></a>
+                        <a href="https://t.me/aser_academy_bot" title="Telegram Bot"><i class="fas fa-robot"></i></a>
+                        <a href="https://www.tiktok.com/@aser.production" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://youtube.com/@aserproduction17" title="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="https://t.me/Edutttt" title="Eden's Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="https://t.me/Yenelene" title="Biruk's Telegram"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Your Name</label>
+                            <input type="text" id="contactName" class="form-control" placeholder="e.g., Michael Johnson" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address</label>
+                            <input type="email" id="contactEmail" class="form-control" placeholder="e.g., michael@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input type="text" id="contactSubject" class="form-control" placeholder="e.g., Inquiry about your services" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" class="form-control" placeholder="Please type your message here..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="footer-logo">
+                    <img src="assets/header/header.jpg" alt="Aser Production Logo">
+                    <span>Aser Production</span>
+                </a>
+                
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#video-portfolio">Videos</a></li>
+                    <li><a href#courses">Courses</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Aser Production. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant">
+        <button class="ai-button" id="aiButton">
+            <i class="fas fa-robot"></i>
+        </button>
+        
+        <div class="ai-chatbox" id="aiChatbox">
+            <div class="chat-header">
+                <h3>AI Assistant</h3>
+                <button id="closeChat"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message ai-message">
+                    Hello! I'm Aser Production's AI assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="userInput" placeholder="Type your message...">
+                <button id="sendMessage"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            themeToggle.innerHTML = document.body.classList.contains('dark-mode') ? 
+                '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        });
+        
+        // Portfolio Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Get filter value
+                const filterValue = btn.getAttribute('data-filter');
+                
+                // Show/hide portfolio items based on filter
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Star Rating
+        const stars = document.querySelectorAll('#ratingStars i');
+        const ratingInput = document.getElementById('rating');
+        
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                const rating = star.getAttribute('data-rating');
+                ratingInput.value = rating;
+                
+                stars.forEach(s => {
+                    if (s.getAttribute('data-rating') <= rating) {
+                        s.classList.remove('far');
+                        s.classList.add('fas');
+                    } else {
+                        s.classList.remove('fas');
+                        s.classList.add('far');
+                    }
+                });
+            });
+        });
+        
+        // Review Chart
+        const ratingChart = new Chart(document.getElementById('ratingChart'), {
+            type: 'bar',
+            data: {
+                labels: ['5 Stars', '4 Stars', '3 Stars', '2 Stars', '1 Star'],
+                datasets: [{
+                    label: 'Number of Reviews',
+                    data: [65, 29, 10, 3, 2],
+                    backgroundColor: [
+                        '#008476',
+                        '#1e3a5f',
+                        '#ff6b6b',
+                        '#ffc107',
+                        '#6f42c1'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: '#333'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: '#333'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+        
+        // Form Submissions
+        const ratingForm = document.getElementById('ratingForm');
+        const contactForm = document.getElementById('contactForm');
+        
+        ratingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const rating = document.getElementById('rating').value;
+            const comment = document.getElementById('comment').value;
+            
+            // In a real implementation, you would send this data to a server
+            // and then notify the website owners via email or Telegram
+            
+            // For now, we'll just show an alert and log the data
+            console.log('Rating submitted:', { name, email, rating, comment });
+            
+            // Send notification (simulated)
+            sendNotification('New Rating Submitted', `Name: ${name}, Rating: ${rating}/5, Comment: ${comment}`);
+            
+            alert('Thank you for your rating! We will be notified of your feedback.');
+            ratingForm.reset();
+            
+            // Reset stars
+            stars.forEach(star => {
+                star.classList.remove('fas');
+                star.classList.add('far');
+            });
+            ratingInput.value = '0';
+        });
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            // In a real implementation, you would send this data to a server
+            console.log('Contact form submitted:', { name, email, subject, message });
+            
+            // Send notification (simulated)
+            sendNotification('New Contact Form Submission', `Name: ${name}, Subject: ${subject}, Message: ${message}`);
+            
+            alert('Thank you for your message! We will get back to you soon.');
+            contactForm.reset();
+        });
+        
+        // Simulate sending a notification
+        function sendNotification(title, message) {
+            // In a real implementation, this would send an email or Telegram message
+            console.log(`Notification: ${title} - ${message}`);
+            // You would integrate with EmailJS, a backend API, or Telegram Bot API here
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+        });
+        
+        // AI Assistant
+        const aiButton = document.getElementById('aiButton');
+        const aiChatbox = document.getElementById('aiChatbox');
+        const closeChat = document.getElementById('closeChat');
+        const chatMessages = document.getElementById('chatMessages');
+        const userInput = document.getElementById('userInput');
+        const sendMessage = document.getElementById('sendMessage');
+        
+        aiButton.addEventListener('click', () => {
+            aiChatbox.style.display = aiChatbox.style.display === 'block' ? 'none' : 'block';
+        });
+        
+        closeChat.addEventListener('click', () => {
+            aiChatbox.style.display = 'none';
+        });
+        
+        function addMessage(message, isAI = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message');
+            if (isAI) {
+                messageDiv.classList.add('ai-message');
+            }
+            messageDiv.textContent = message;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function handleUserMessage() {
+            const message = userInput.value.trim();
+            if (message === '') return;
+            
+            addMessage(message);
+            userInput.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                let response;
+                
+                if (message.toLowerCase().includes('course') || message.toLowerCase().includes('class')) {
+                    response = "We offer several courses including Graphics Design, Telegram Bot Development, and AI Prompt Engineering. You can enroll through our Telegram bot: t.me/aser_academy_bot";
+                } else if (message.toLowerCase().includes('price') || message.toLowerCase().includes('cost')) {
+                    response = "Course prices vary depending on the program. Please contact us directly for current pricing information.";
+                } else if (message.toLowerCase().includes('graphic') || message.toLowerCase().includes('design')) {
+                    response = "We offer professional graphic design services including posters, thumbnails, logos, and T-shirt designs. Check out our portfolio section to see examples of our work.";
+                } else if (message.toLowerCase().includes('video') || message.toLowerCase().includes('edit')) {
+                    response = "We provide video editing services for YouTube, TikTok, and other platforms. Take a look at our video portfolio section to see examples.";
+                } else if (message.toLowerCase().includes('contact') || message.toLowerCase().includes('reach')) {
+                    response = "You can reach us at aser972912@gmail.com or call us at +251936141055 / +251991076523. We're also available on Telegram and other social media platforms.";
+                } else {
+                    response = "Thank you for your message. How can I help you with our services or courses?";
+                }
+                
+                addMessage(response, true);
+            }, 1000);
+        }
+        
+        sendMessage.addEventListener('click', handleUserMessage);
+        
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleUserMessage();
+            }
+        });
+    </script>
+</body>
+</html>
